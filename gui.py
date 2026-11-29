@@ -22,29 +22,29 @@ class CTKFrame(ctk.CTkFrame):
         self.tp_image_path = "assets/td_template_specs.jpg"
 
         # Input fields
-        self.gamma_input = ctk.CTkEntry(self, placeholder_text="Gamma")
-        self.gamma_input.grid(row=0, column=0, padx=10)
+        self.gamma_entry = ctk.CTkEntry(self, placeholder_text="Gamma")
+        self.gamma_entry.grid(row=0, column=0, padx=10)
 
-        self.beta_input = ctk.CTkEntry(self, placeholder_text="Beta")
-        self.beta_input.grid(row=1, column=0, padx=10)
+        self.beta_entry = ctk.CTkEntry(self, placeholder_text="Beta")
+        self.beta_entry.grid(row=1, column=0, padx=10)
 
-        self.height_input = ctk.CTkEntry(self, placeholder_text="Height")
-        self.height_input.grid(row=2, column=0, padx=10)
+        self.height_entry = ctk.CTkEntry(self, placeholder_text="Height")
+        self.height_entry.grid(row=2, column=0, padx=10)
 
-        self.width_input = ctk.CTkEntry(self, placeholder_text="Width")
-        self.width_input.grid(row=3, column=0, padx=10)
+        self.width_entry = ctk.CTkEntry(self, placeholder_text="Width")
+        self.width_entry.grid(row=3, column=0, padx=10)
 
-        self.step_amount_input = ctk.CTkEntry(self, placeholder_text="Step amount")
-        self.step_amount_input.grid(row=4, column=0, padx=10)
+        self.step_amount_entry = ctk.CTkEntry(self, placeholder_text="Step amount")
+        self.step_amount_entry.grid(row=4, column=0, padx=10)
 
-        self.overlap_input = ctk.CTkEntry(self, placeholder_text="Overlap per step")
-        self.overlap_input.grid(row=5, column=0, padx=10)
+        self.overlap_entry = ctk.CTkEntry(self, placeholder_text="Overlap per step")
+        self.overlap_entry.grid(row=5, column=0, padx=10)
 
-        self.thickness_input = ctk.CTkEntry(self, placeholder_text="Thickness of material")
-        self.thickness_input.grid(row=6, column=0, padx=10)
+        self.thickness_entry = ctk.CTkEntry(self, placeholder_text="Thickness of material")
+        self.thickness_entry.grid(row=6, column=0, padx=10)
 
-        self.percent_input = ctk.CTkEntry(self, placeholder_text="Bigger top step")
-        self.percent_input.grid(row=7, column=0, padx=10)
+        self.percent_entry = ctk.CTkEntry(self, placeholder_text="Bigger top step")
+        self.percent_entry.grid(row=7, column=0, padx=10)
 
         self.generate_button = ctk.CTkButton(self, text="Generate", command=self.get_input)
         self.generate_button.grid(row=8, column=0)
@@ -99,14 +99,14 @@ class CTKFrame(ctk.CTkFrame):
         self.tp_label.configure(image=self.new_td_image)
 
     def get_input(self):
-        gamma = self.gamma_input.cget("text") or ""
-        beta = self.beta_input.cget("text") or ""
-        height = self.height_input.cget("text") or ""
-        width = self.width_input.cget("text") or ""
-        step_amount = self.step_amount_input.cget("text") or ""
-        overlap = self.overlap_input.cget("text") or ""
-        thickness = self.thickness_input.cget("text") or ""
-        percent = self.percent_input.cget("text") or ""
+        gamma = self.gamma_entry.cget("text") or ""
+        beta = self.beta_entry.cget("text") or ""
+        height = self.height_entry.cget("text") or ""
+        width = self.width_entry.cget("text") or ""
+        step_amount = self.step_amount_entry.cget("text") or ""
+        overlap = self.overlap_entry.cget("text") or ""
+        thickness = self.thickness_entry.cget("text") or ""
+        percent = self.percent_entry.cget("text") or ""
 
         # For testing, we assume all given inputs are integers within the expected range
         self.calculation = Calculation(gamma, beta, height, width, step_amount, overlap, thickness, percent)
