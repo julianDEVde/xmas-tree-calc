@@ -47,6 +47,23 @@ class CTKFrame(ctk.CTkFrame):
         self.generate_button = ctk.CTkButton(self, text="Generate", command=self.get_input)
         self.generate_button.grid(row=8, column=0)
 
+        # Labels for calculation results
+        self.longer_top_step_label = ctk.CTkLabel(self, text="Longer Top Step", fg_color="transparent", corner_radius=8, border_width=2)
+        self.longer_top_step_label.grid(row=0, column=2, padx=10, pady=10)
+
+        self.other_steps_label = ctk.CTkLabel(self, text="Other Steps", fg_color="transparent", corner_radius=8, border_width=2)
+        self.other_steps_label.grid(row=1, column=2, padx=10, pady=10)
+
+        self.top_step_a_label = ctk.CTkLabel(self, text="Top Step A", fg_color="transparent", corner_radius=8, border_width=2)
+        self.top_step_a_label.grid(row=0, column=2, padx=10, pady=10)
+
+        self.top_step_b_label = ctk.CTkLabel(self, text="Top Step B", fg_color="transparent", corner_radius=8, border_width=2)
+        self.top_step_b_label.grid(row=1, column=2, padx=10, pady=10)
+
+        self.bottom_steps_label = ctk.CTkLabel(self, text="Bottom Steps", fg_color="transparent", corner_radius=8, border_width=2)
+        self.bottom_steps_label.grid(row=2, column=2, padx=10, pady=10)
+
+
         # Template pictures
         self.tp_image = ctk.CTkImage(Image.open("assets/td_template_specs.jpg"), size=(821 / 2.5, 1094 / 2.5))
         self.tp_label = ctk.CTkLabel(self, text="", image=self.tp_image)
@@ -54,6 +71,22 @@ class CTKFrame(ctk.CTkFrame):
 
         self.td_image_button = ctk.CTkButton(self, text="Drawn / Real tree", command=self.change_tp_image)
         self.td_image_button.grid(row=8, column=1)
+
+    def labels_without_percent(self):
+        self.longer_top_step_label.grid()
+        self.other_steps_label.grid()
+
+        self.top_step_a_label.grid_remove()
+        self.top_step_b_label.grid_remove()
+        self.bottom_steps_label.grid_remove()
+
+    def labels_with_percent(self):
+        self.longer_top_step_label.grid_remove()
+        self.other_steps_label.grid_remove()
+
+        self.top_step_a_label.grid()
+        self.top_step_b_label.grid()
+        self.bottom_steps_label.grid()
 
     def change_tp_image(self):
         if self.tp_image_path == "assets/real_tree_template.jpg":
