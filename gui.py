@@ -72,8 +72,3 @@ class CTKFrame(ctk.CTkFrame):
         overlap = self.overlap_input.get()
         thickness = self.thickness_input.get()
         percent = self.percent_input.get()
-
-
-
-app = App()
-app.mainloop()
