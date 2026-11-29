@@ -1,6 +1,8 @@
 import customtkinter as ctk
 from PIL import Image
 
+from calc import Calculation
+
 
 class App(ctk.CTk):
     def __init__(self):
@@ -97,11 +99,14 @@ class CTKFrame(ctk.CTkFrame):
         self.tp_label.configure(image=self.new_td_image)
 
     def get_input(self):
-        gamma = self.gamma_input.get()
-        beta = self.beta_input.get()
-        heigth = self.height_input.get()
-        width = self.width_input.get()
-        step_amount = self.step_amount_input.get()
-        overlap = self.overlap_input.get()
-        thickness = self.thickness_input.get()
-        percent = self.percent_input.get()
+        gamma = self.gamma_input.cget("text") or ""
+        beta = self.beta_input.cget("text") or ""
+        height = self.height_input.cget("text") or ""
+        width = self.width_input.cget("text") or ""
+        step_amount = self.step_amount_input.cget("text") or ""
+        overlap = self.overlap_input.cget("text") or ""
+        thickness = self.thickness_input.cget("text") or ""
+        percent = self.percent_input.cget("text") or ""
+
+        # For testing, we assume all given inputs are integers within the expected range
+        self.calculation = Calculation(gamma, beta, height, width, step_amount, overlap, thickness, percent)
