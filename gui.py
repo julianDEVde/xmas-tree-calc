@@ -99,14 +99,11 @@ class CTKFrame(ctk.CTkFrame):
         self.tp_label.configure(image=self.new_td_image)
 
     def get_input(self):
-        gamma = self.gamma_entry.cget("text") or ""
-        beta = self.beta_entry.cget("text") or ""
-        height = self.height_entry.cget("text") or ""
-        width = self.width_entry.cget("text") or ""
-        step_amount = self.step_amount_entry.cget("text") or ""
-        overlap = self.overlap_entry.cget("text") or ""
-        thickness = self.thickness_entry.cget("text") or ""
-        percent = self.percent_entry.cget("text") or ""
-
-        # For testing, we assume all given inputs are integers within the expected range
-        self.calculation = Calculation(gamma, beta, height, width, step_amount, overlap, thickness, percent)
+        self.gamma = self.gamma_entry.get()
+        self.beta = self.beta_entry.get()
+        self.height = self.height_entry.get()
+        self.width = self.width_entry.get()
+        self.step_amount = self.step_amount_entry.get()
+        self.overlap = self.overlap_entry.get()
+        self.thickness = self.thickness_entry.get()
+        self.percent = self.percent_entry.get()
