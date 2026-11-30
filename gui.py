@@ -49,6 +49,20 @@ class CTKFrame(ctk.CTkFrame):
         self.generate_button = ctk.CTkButton(self, text="Generate", command=self.get_input)
         self.generate_button.grid(row=8, column=0)
 
+        # Check if entry field gets a keyrelease event
+        self.entry_fields = (
+            self.gamma_entry,
+            self.beta_entry,
+            self.height_entry,
+            self.width_entry,
+            self.step_amount_entry,
+            self.overlap_entry,
+            self.thickness_entry,
+            self.percent_entry
+        )
+        for entry_field in self.entry_fields:
+            entry_field.bind("<KeyRelease>", self.entry_field_input)
+
         # Labels for calculation results
         self.longer_top_step_label = ctk.CTkLabel(self, text="Longer Top Step", fg_color="transparent", corner_radius=8, border_width=2)
         self.longer_top_step_label.grid(row=0, column=2, padx=10, pady=10)
@@ -107,3 +121,37 @@ class CTKFrame(ctk.CTkFrame):
         self.overlap = self.overlap_entry.get()
         self.thickness = self.thickness_entry.get()
         self.percent = self.percent_entry.get()
+
+    def entry_field_input(self, event):
+        self.get_input()
+        entrys = {
+            "gamma": self.gamma,
+            "beta": self.beta,
+            "height": self.height,
+            "width": self.width
+        }
+
+        entry_fields = {self.height_entry, self.width_entry, self.gamma_entry, self.beta_entry}
+
+        allowed_combinations = {
+            frozenset({"height"}): {self.height_entry},
+            frozenset({"height", "gamma"}): {self.height_entry, self.gamma_entry},
+            frozenset({"height", "width"}): {self.height_entry, self.width_entry},
+            frozenset({"width"}): {self.width_entry},
+            frozenset({"width", "beta"}): {self.width_entry, self.beta_entry}
+        }
+        combi = set()
+        for entry, value in entrys.items():
+            if value:
+                for allowed_combi_str, allowed_combi_entry in allowed_combinations.items():
+                    if entry in allowed_combi_str:
+                        for i in allowed_combi_entry:
+                            combi.add(i)
+        not_allowed = combi ^ entry_fields
+        for j in not_allowed:
+            j.configure(state="disabled")
+        for k in combi:
+            k.configure(state="normal")
+        if not combi:
+            for l in entry_fields:
+                l.configure(state="normal")
